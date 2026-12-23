@@ -127,6 +127,38 @@ const MarkdownRenderer = styled.div`
     border-radius: 8px;
   }
 
+  .table-wrapper {
+    margin: 24px 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: max-content;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  th,
+  td {
+    min-height: 34px;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background-color: var(--color-background-elevated);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  td {
+    color: var(--color-text);
+  }
+
   pre.code-block {
     margin: 0 0 1.2em 0;
     padding: 16px;
@@ -158,8 +190,11 @@ const MarkdownRenderer = styled.div`
   }
 `;
 
+const wrapTables = (html: string) =>
+  html.replace(/<table>/g, '<div class="table-wrapper"><table>').replace(/<\/table>/g, '</table></div>');
+
 const PostContent: FunctionComponent<PostContentProps> = function ({ html, contentRef }) {
-  return <MarkdownRenderer ref={contentRef} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <MarkdownRenderer ref={contentRef} dangerouslySetInnerHTML={{ __html: wrapTables(html) }} />;
 };
 
 export default PostContent;
